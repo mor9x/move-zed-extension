@@ -12,9 +12,10 @@
     "cwd": "$ZED_DIRNAME"
   },
   {
-    "label": "sui move test $ZED_SYMBOL",
+    "label": "sui move test $ZED_CUSTOM_test_name",
     "command": "sui",
-    "args": ["move", "test", "$ZED_SYMBOL"],
-    "cwd": "$ZED_DIRNAME"
+    "args": ["move", "test", "$ZED_CUSTOM_test_name"],
+    "cwd": "$ZED_DIRNAME",
+    "tags": ["move-test"]
   }
 ]

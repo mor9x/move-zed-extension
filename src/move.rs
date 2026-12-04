@@ -91,6 +91,8 @@ impl zed::Extension for MoveExtension {
 /// Builds the label of a move-analyzer completion item.
 ///
 /// The name is styled like the matching Move syntax and is the only part used for filtering.
+/// Its highlight must be a capture name from `languages/move/highlights.scm`, or Zed leaves it
+/// unstyled.
 /// The signature or type, and the detail (the function a call resolves to, or the `use` an
 /// auto-import adds), follow it; Zed shows that part in a muted color.
 fn completion_label(
@@ -119,7 +121,7 @@ fn completion_label(
         // Struct fields after `.`, described by their type.
         CompletionKind::Field => (
             label,
-            "field.identifier",
+            "property",
             description.map(|ty| format!(": {ty}")).unwrap_or_default(),
         ),
         // Datatypes are labeled `Name`, or `Name{..}` / `Name(..)` when the completion
@@ -127,16 +129,15 @@ fn completion_label(
         CompletionKind::Struct | CompletionKind::Enum | CompletionKind::EnumMember => {
             let (name, fields) = label.split_at(label.find(['{', '(']).unwrap_or(label.len()));
             let highlight = if matches!(kind, CompletionKind::EnumMember) {
-                "constructor.name"
+                "variant"
             } else {
                 "type"
             };
             (name, highlight, fields.to_string())
         }
-        CompletionKind::Constant => (label, "constant.name", String::new()),
-        CompletionKind::Module => (label, "namespace.module.name", String::new()),
-        // Named addresses, such as `sui` or `std`.
-        CompletionKind::Unit => (label, "namespace.module.address", String::new()),
+        CompletionKind::Constant => (label, "constant", String::new()),
+        // Modules, and named addresses such as `sui` or `std`.
+        CompletionKind::Module | CompletionKind::Unit => (label, "namespace", String::new()),
         CompletionKind::TypeParameter => (label, "type", String::new()),
         CompletionKind::Keyword | CompletionKind::Operator => {
             let highlight = if PRIMITIVE_TYPES.contains(&label) {
@@ -290,7 +291,7 @@ mod tests {
             (
                 "balance: Balance<SUI>".to_string(),
                 "balance".to_string(),
-                Some("field.identifier".to_string()),
+                Some("property".to_string()),
             )
         );
     }
@@ -309,7 +310,7 @@ mod tests {
             rendered(CompletionKind::EnumMember, "Some(..)", None, None);
         assert_eq!(text, "Some(..)");
         assert_eq!(filter, "Some");
-        assert_eq!(highlight.as_deref(), Some("constructor.name"));
+        assert_eq!(highlight.as_deref(), Some("variant"));
     }
 
     #[test]
@@ -330,6 +331,36 @@ mod tests {
         assert_eq!(highlight.as_deref(), Some("type.builtin"));
         let (_, _, highlight) = rendered(CompletionKind::Keyword, "public", None, None);
         assert_eq!(highlight.as_deref(), Some("keyword"));
+    }
+
+    /// Zed styles a label's name only if its highlight is a capture in the Move highlights query.
+    #[test]
+    fn highlights_are_captures_of_the_highlights_query() {
+        let query = include_str!("../languages/move/highlights.scm");
+        let captures: Vec<&str> = query
+            .split(|c: char| !(c.is_ascii_alphanumeric() || matches!(c, '_' | '.' | '@')))
+            .filter_map(|token| token.strip_prefix('@'))
+            .collect();
+        let samples = [
+            (CompletionKind::Method, "transfer()"),
+            (CompletionKind::Field, "balance"),
+            (CompletionKind::Struct, "Coin"),
+            (CompletionKind::EnumMember, "Some(..)"),
+            (CompletionKind::Constant, "EEmpty"),
+            (CompletionKind::Module, "coin"),
+            (CompletionKind::Unit, "sui"),
+            (CompletionKind::TypeParameter, "T"),
+            (CompletionKind::Keyword, "u64"),
+            (CompletionKind::Keyword, "public"),
+        ];
+        for (kind, label) in samples {
+            let (_, _, highlight) = rendered(kind, label, None, None);
+            let highlight = highlight.expect("a highlighted name");
+            assert!(
+                captures.contains(&highlight.as_str()),
+                "`@{highlight}` is not a capture in highlights.scm"
+            );
+        }
     }
 
     #[test]

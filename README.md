@@ -33,7 +33,9 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
 
 ## Features
 
-- Syntax highlighting, outline, bracket matching and snippets.
+- Syntax highlighting, outline, bracket matching and snippets, based on the
+  [tree-sitter grammar](https://github.com/MystenLabs/sui/tree/main/external-crates/move/tooling/tree-sitter)
+  in the Sui repository.
 - Diagnostics and lints from the Move compiler.
 - Go to definition, go to type definition, find references, and hover documentation.
 - Rename. An alias is renamed apart from the name it stands for; modules and symbols defined in
@@ -41,8 +43,8 @@ echo 'export PATH="$HOME/.local/bin:$PATH"' >> ~/.zshrc && source ~/.zshrc
 - Completions after `.` and `::`, with auto-imports.
 - Quick fixes that import or fully qualify unbound names.
 - Inlay hints for types and parameter names.
-- Tasks to run `sui move build`, `sui move test`, and the tests whose names contain the
-  symbol under the cursor (run `task: spawn`).
+- A run button next to each `#[test]` and `#[random_test]` function, and tasks to run
+  `sui move build` and `sui move test` (run `task: spawn`).
 
 ## Configuration
 
