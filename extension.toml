@@ -11,8 +11,8 @@ repository = "https://github.com/MystenLabs/move-zed-extension"
 snippets = "./snippets/move.json"
 
 [language_servers.move-language-server]
-name = "move"
-language = "Move"
+name = "move-analyzer"
+languages = ["Move"]
 
 [grammars.move]
 repository = "https://github.com/tzakian/tree-sitter-move"

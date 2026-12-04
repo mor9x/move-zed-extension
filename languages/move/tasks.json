@@ -1,0 +1,20 @@
+[
+  {
+    "label": "sui move build",
+    "command": "sui",
+    "args": ["move", "build"],
+    "cwd": "$ZED_DIRNAME"
+  },
+  {
+    "label": "sui move test",
+    "command": "sui",
+    "args": ["move", "test"],
+    "cwd": "$ZED_DIRNAME"
+  },
+  {
+    "label": "sui move test $ZED_SYMBOL",
+    "command": "sui",
+    "args": ["move", "test", "$ZED_SYMBOL"],
+    "cwd": "$ZED_DIRNAME"
+  }
+]
