@@ -15,5 +15,6 @@ name = "move"
 language = "Move"
 
 [grammars.move]
-repository = "https://github.com/tzakian/tree-sitter-move"
-commit = "f5b37f63569f69dfbe7a9950527786d2f6b1d35c"
+repository = "https://github.com/MystenLabs/sui"
+rev = "dc29ba848640b440375effa67c6865b045899314"
+path = "external-crates/move/tooling/tree-sitter"
