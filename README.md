@@ -92,6 +92,35 @@ To run a particular binary, set its path. For example, to run the server from a 
 }
 ```
 
+## Troubleshooting
+
+### Tests fail with "Active environment … does not correspond to any of environments defined for the package"
+
+`sui move build` and `sui move test` build for your active Sui client environment
+(`sui client active-env`). When the package doesn't define it, for example `localnet` in a package
+that defines only `testnet` and `mainnet`, they stop with this error. Switch to an environment the
+package defines:
+
+```bash
+sui client switch --env testnet
+```
+
+Or keep your environment and pass one to the tests of a project. A task tagged `move-test` in the
+project's `.zed/tasks.json` replaces the command of the run button (open files pick it up after
+their next edit):
+
+```json
+[
+  {
+    "label": "sui move test -e testnet $ZED_CUSTOM_test_name",
+    "command": "sui",
+    "args": ["move", "test", "-e", "testnet", "$ZED_CUSTOM_test_name"],
+    "cwd": "$ZED_DIRNAME",
+    "tags": ["move-test"]
+  }
+]
+```
+
 ## About Move
 
 Move is an open source language for writing safe packages to manipulate on-chain objects

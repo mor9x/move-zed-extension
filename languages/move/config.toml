@@ -7,6 +7,10 @@ brackets = [
     { start = "(", end = ")", close = true, newline = true },
     { start = "[", end = "]", close = true, newline = true },
     { start = "{", end = "}", close = true, newline = true },
+    # Move strings carry a prefix, and Zed doesn't auto-close a quote typed right after a letter.
+    # Zed takes the first pair that matches, so these come before the plain quote.
+    { start = "b\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
+    { start = "x\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
     { start = "\"", end = "\"", close = true, newline = false, not_in = ["string", "comment"] },
 ]
 block_comment = ["/*", "*/"]
