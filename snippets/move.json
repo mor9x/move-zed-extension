@@ -19,12 +19,12 @@
             "    ${2:...};",
             "}$0"
         ],
-        "description": "Defines a test function that is expected to fail with a specific abort code."
+        "description": "Defines a test function."
     },
     "test-function-fail": {
         "prefix": "test-expect-fail",
         "body": [
-            "#[test, expected_failure(abort_code = $1})]",
+            "#[test, expected_failure(abort_code = ${1:ABORT_CODE})]",
             "public fun ${2:test_will_error_and_fail}() {",
             "    ${3:1/0};",
             "}$0"
@@ -47,7 +47,7 @@
             "/// Only `drop`, no fields, no generics, all uppercase.",
             "public struct ${1:MODULE_NAME_ALL_CAPS} has drop {}",
             "",
-            "fun init(otw: OTW, ctx: &mut TxContext) {",
+            "fun init(otw: $1, ctx: &mut TxContext) {",
             "    // do something with the OTW",
             "    ${2:TODO}$0",
             "}"
@@ -82,7 +82,7 @@
     "if-else-if block": {
         "prefix": "ifelseif",
         "body": [
-            "if (${1:CONDITION}){\n    ${2:TODO}\n} else if (${2:CONDITION}){\n    ${2:TODO}\n}$0"
+            "if (${1:CONDITION}){\n    ${2:TODO}\n} else if (${3:CONDITION}){\n    ${4:TODO}\n}$0"
         ],
         "description": "Evaluates if a certain condition is true, otherwise it evaluates another one."
     },
